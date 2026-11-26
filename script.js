@@ -1092,3 +1092,109 @@ const starterCourses = [
   });
   
   render();
+  /* ===== BLACK FRIDAY DECOLE =====
+   Promoção válida SÓ HOJE (27/11/2026, horário de Brasília).
+   À meia-noite ela some sozinha — não precisa mexer em nada.
+   Para reutilizar em outro ano, basta trocar a data abaixo. */
+(function () {
+  'use strict';
+
+  // Fim da promoção: 28/11/2026 às 00:00 (horário de Brasília, UTC-3)
+  var FIM = Date.parse('2026-11-28T00:00:00-03:00');
+  var PRECO = '100';
+  var ZAP = 'https://wa.me/5521991143254?text=' +
+    encodeURIComponent('Olá! Quero aproveitar a BLACK FRIDAY da Decole (cursos a partir de R$ 100/mês)!');
+
+  if (Date.now() >= FIM) return; // já acabou: não mostra nada
+
+  var ZAP_ICON = '<svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157.1zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>';
+
+  var strip, promo, timer;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function montarFaixa() {
+    var item = '<span>🔥 <b>BLACK FRIDAY DECOLE</b> <i>•</i> Cursos a partir de <b>R$ ' + PRECO + '/mês</b> <i>•</i> SÓ HOJE <i>•</i></span>';
+    var html = '';
+    for (var i = 0; i < 8; i++) html += item;
+    strip = document.createElement('div');
+    strip.className = 'bf-strip';
+    strip.setAttribute('role', 'note');
+    strip.innerHTML = '<div class="bf-strip-track">' + html + '</div>';
+    document.body.insertBefore(strip, document.body.firstChild);
+  }
+
+  function montarBanner() {
+    var sparks = '';
+    for (var i = 0; i < 22; i++) {
+      var left = Math.round(Math.random() * 100);
+      var dur = (3 + Math.random() * 4).toFixed(1);
+      var delay = (Math.random() * 5).toFixed(1);
+      sparks += '<span style="left:' + left + '%;animation-duration:' + dur + 's;animation-delay:-' + delay + 's"></span>';
+    }
+
+    promo = document.createElement('section');
+    promo.className = 'bf-promo';
+    promo.setAttribute('aria-label', 'Promoção Black Friday');
+    promo.innerHTML =
+      '<div class="bf-sparks" aria-hidden="true">' + sparks + '</div>' +
+      '<div class="bf-stamp">⚡ Só hoje!</div>' +
+      '<div class="bf-main">' +
+        '<span class="bf-kicker">Oferta imperdível</span>' +
+        '<h2 class="bf-title"><small>DECOLE</small>BLACK<br>FRIDAY</h2>' +
+        '<p class="bf-sub">Escolha seu curso e comece a <strong>transformar seu futuro</strong>. ' +
+        'A promoção mais esperada do ano acaba <strong>hoje à meia-noite</strong>!</p>' +
+      '</div>' +
+      '<div class="bf-side">' +
+        '<div class="bf-price" aria-label="A partir de ' + PRECO + ' reais por mês">' +
+          '<span class="from">A partir de</span>' +
+          '<span class="val"><span class="cur">R$</span><span class="num">' + PRECO + '</span></span>' +
+          '<span class="per">POR MÊS</span>' +
+        '</div>' +
+        '<div>' +
+          '<div class="bf-count-label">⏰ A promoção termina em</div>' +
+          '<div class="bf-count" role="timer" aria-live="off">' +
+            '<div><b id="bfH">00</b><small>horas</small></div>' +
+            '<div><b id="bfM">00</b><small>min</small></div>' +
+            '<div><b id="bfS">00</b><small>seg</small></div>' +
+          '</div>' +
+        '</div>' +
+        '<a class="bf-cta" href="' + ZAP + '" target="_blank" rel="noopener noreferrer">' + ZAP_ICON + 'Garantir minha vaga</a>' +
+      '</div>' +
+      '<p class="bf-fine">*Valor a partir de, conforme o curso escolhido. Promoção válida somente hoje, 27/11.</p>';
+
+    var main = document.querySelector('main');
+    if (main) main.insertBefore(promo, main.firstChild);
+    else document.body.appendChild(promo);
+  }
+
+  function remover() {
+    clearInterval(timer);
+    if (strip && strip.parentNode) strip.parentNode.removeChild(strip);
+    if (promo && promo.parentNode) promo.parentNode.removeChild(promo);
+    document.body.classList.remove('bf-on');
+  }
+
+  function tick() {
+    var resto = FIM - Date.now();
+    if (resto <= 0) { remover(); return; }
+    var s = Math.floor(resto / 1000);
+    var h = document.getElementById('bfH');
+    var m = document.getElementById('bfM');
+    var sec = document.getElementById('bfS');
+    if (h) h.textContent = pad(Math.floor(s / 3600));
+    if (m) m.textContent = pad(Math.floor((s % 3600) / 60));
+    if (sec) sec.textContent = pad(s % 60);
+  }
+
+  function iniciar() {
+    document.body.classList.add('bf-on');
+    montarFaixa();
+    montarBanner();
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+  else iniciar();
+})();
