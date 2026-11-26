@@ -18,31 +18,32 @@ const starterCourses = [
         ["Desvendando segredos da era digital", "8h"]
       ]
     },
-    {
-      id: 2,
-      code: "000071",
-      name: "Operador de Computador Completo",
-      bestSeller: 1,
-      category: "Informática",
-      level: "Essencial",
-      duration: "12 meses",
-      hours: 90,
-      audience: "Iniciantes, jovens em busca do primeiro emprego e adultos que precisam de base em informática.",
-      description: "Curso completo para aprender informática do zero, com Windows, pacote Microsoft 365, Excel e aulas práticas integradas.",
-      modules: [
-        ["Introdução à Informática", "8h"],
-        ["Windows 11 Essencial", "12h"],
-        ["Windows 11 Avançado", "12h"],
-        ["Microsoft 365 - PowerPoint Essencial", "8h"],
-        ["Microsoft 365 - PowerPoint Avançado", "8h"],
-        ["Microsoft 365 - Word Essencial", "8h"],
-        ["Microsoft 365 - Word Avançado", "8h"],
-        ["Microsoft 365 - Excel Essencial", "8h"],
-        ["Microsoft 365 - Excel Intermediário", "8h"],
-        ["Microsoft 365 - Excel Avançado", "8h"],
-        ["Aulas práticas", "30h"]
-      ]
-    },
+   {
+  id: 2,
+  code: "000071",
+  name: "Operador de Computador Completo",
+  bestSeller: 1,
+  category: "Informática",
+  level: "Essencial",
+  duration: "12 meses",
+  hours: 90,
+  ageRange: "A partir de 12 anos",
+  audience: "Jovens a partir de 12 anos, iniciantes em informática, pessoas em busca do primeiro emprego e adultos que desejam desenvolver habilidades digitais.",
+  description: "Curso completo para aprender informática do zero, com Windows, pacote Microsoft 365, Excel e aulas práticas integradas.",
+  modules: [
+    ["Introdução à Informática", "8h"],
+    ["Windows 11 Essencial", "12h"],
+    ["Windows 11 Avançado", "12h"],
+    ["Microsoft 365 - PowerPoint Essencial", "8h"],
+    ["Microsoft 365 - PowerPoint Avançado", "8h"],
+    ["Microsoft 365 - Word Essencial", "8h"],
+    ["Microsoft 365 - Word Avançado", "8h"],
+    ["Microsoft 365 - Excel Essencial", "8h"],
+    ["Microsoft 365 - Excel Intermediário", "8h"],
+    ["Microsoft 365 - Excel Avançado", "8h"],
+    ["Aulas práticas", "30h"]
+  ]
+},
     {
       id: 3,
       code: "000140",
@@ -64,25 +65,26 @@ const starterCourses = [
     },
   
     {
-      id: 4,
-      code: "000092",
-      name: "Desenvolvedor de Games",
-      category: "Informática",
-      level: "Profissionalizante",
-      duration: "14 meses",
-      hours: 111,
-      audience: "Jovens e iniciantes que gostam de jogos e querem aprender lógica, criação e desenvolvimento de games.",
-      description: "Trilha prática para introduzir o aluno ao universo de games, lógica, pixel art, Kodu, Minecraft e desenvolvimento 3D.",
-      modules: [
-        ["Lógica de Programação - Versão 1", "15h"],
-        ["Pixel Art", "12h"],
-        ["Kodu Game Lab", "8h"],
-        ["Minecraft", "12h"],
-        ["Desenvolvimento de Games", "24h"],
-        ["Desenvolvimento de Games 3D", "24h"],
-        ["Desenvolvimento de Games 3D - Módulo final", "16h"]
-      ]
-    },
+  id: 4,
+  code: "000092",
+  name: "Desenvolvedor de Games",
+  category: "Informática",
+  level: "Profissionalizante",
+  duration: "12 meses",
+  hours: 111,
+  ageRange: "A partir de 13 anos",
+  audience: "Jovens a partir de 13 anos e iniciantes interessados em lógica de programação, criação e desenvolvimento de jogos digitais.",
+  description: "Trilha prática para introduzir o aluno ao universo do desenvolvimento de games, explorando lógica de programação, Pixel Art, Roblox, Kodu, Minecraft e criação de jogos.",
+  modules: [
+    ["Lógica de Programação", "5h"],
+    ["Pixel Art", "12h"],
+    ["Kodu Game Lab", "8h"],
+    ["Minecraft", "12h"],
+    ["Scratch", "16h"],
+    ["Roblox - Criador dos Mundos", "16h"],
+    ["Desenvolvimento de Games", "24h"]
+  ]
+},
   
   
     {
@@ -273,25 +275,26 @@ const starterCourses = [
       ]
     },
     {
-      id: 15,
-      code: "000019",
-      name: "Info Kids",
-      category: "Informática",
-      level: "Essencial",
-      duration: "18 meses",
-      hours: 64,
-      audience: "Crianças e pré-adolescentes que querem aprender informática, lógica e criação de jogos de forma lúdica.",
-      description: "O Info Kids prepara as crianças para utilizar a tecnologia com criatividade, segurança e autonomia. Durante o curso, os alunos aprendem informática básica, segurança e ética digital, produção de textos, apresentações, planilhas, ferramentas de comunicação e inteligência artificial, desenvolvendo habilidades essenciais para os estudos e para o futuro.",
-      modules: [
-        ["Exploradores Digitais", "Primeiros Passos"],
-        ["Aventura Digital Segura", "Ética"],
-        ["Palavras que Conectam", "Criando Textos"],
-        ["Apresente-se", "Dê Vida Às Suas Ideias com Power Point"],
-        ["Desafio das Planilhas", "Lógica e Organização com Excel"],
-        ["Conectados!", "Comunicação e Ferramentas para o Mundo"],
-        ["Laboratório de IA", "Descobrindo o Mundo"]
-      ]
-    },
+  id: 15,
+  code: "000019",
+  name: "Info Kids",
+  category: "Informática",
+  level: "Essencial",
+  duration: "18 meses",
+  hours: 64,
+  ageRange: "A partir de 8 anos",
+  audience: "Crianças a partir de 8 anos que desejam aprender informática, desenvolver habilidades digitais, explorar a lógica e criar de forma lúdica e interativa.",
+  description: "O Info Kids prepara as crianças para utilizar a tecnologia com criatividade, segurança e autonomia. Durante o curso, os alunos aprendem informática básica, segurança e ética digital, produção de textos, apresentações, planilhas, ferramentas de comunicação e inteligência artificial, desenvolvendo habilidades essenciais para os estudos e para o futuro.",
+  modules: [
+    ["Exploradores Digitais", "Primeiros Passos"],
+    ["Aventura Digital Segura", "Ética"],
+    ["Palavras que Conectam", "Criando Textos"],
+    ["Apresente-se", "Dê Vida Às Suas Ideias com PowerPoint"],
+    ["Desafio das Planilhas", "Lógica e Organização com Excel"],
+    ["Conectados!", "Comunicação e Ferramentas para o Mundo"],
+    ["Laboratório de IA", "Descobrindo o Mundo"]
+  ]
+},
     {
       id: 16,
       code: "000010",
@@ -418,7 +421,7 @@ const starterCourses = [
         ["Desenvolvimento Profissional", "2h"]
       ]
     },
-    {
+   /* {
       id: 22,
       code: "000021",
       name: "Atendente de Farmácia",
@@ -435,7 +438,7 @@ const starterCourses = [
         ["Operador de Caixa", "12h"],
         ["Telemarketing", "12h"]
       ]
-    },
+    },*/
     {
       id: 23,
       code: "0000222",
