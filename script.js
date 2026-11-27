@@ -1102,7 +1102,7 @@ const starterCourses = [
   // Fim da promoção: 28/11/2026 às 00:00 (horário de Brasília, UTC-3)
   var FIM = Date.parse('2026-11-28T00:00:00-03:00');
   var PRECO = '100';
-  var ZAP = 'https://wa.me/5521991143254?text=' +
+  var ZAP = 'https://wa.me/5521978229292?text=' +
     encodeURIComponent('Olá! Quero aproveitar a BLACK FRIDAY da Decole (cursos a partir de R$ 100/mês)!');
 
   if (Date.now() >= FIM) return; // já acabou: não mostra nada
