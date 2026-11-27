@@ -1174,7 +1174,7 @@ color: rgba(255,255,255,.55);
 margin-top: -4px;
 }
 
-/* ---------- Detalhes nos cards enquanto a promo estiver ativa ---------- */
+/* ---------- Detalhes nos cards enquanto a promo estiver atia ---------- */
 body.bf-on .course-card { border-color: rgba(245,197,66,.55); }
 body.bf-on .course-card:hover { box-shadow: 0 12px 35px rgba(245,197,66,.35); }
 body.bf-on .tag {
