@@ -16,7 +16,7 @@ Não precisa de instalação, servidor ou internet para funcionar. É só HTML, 
 **Importante:** mantenha os 4 arquivos juntos na mesma pasta e não renomeie a logo (o nome está escrito no `index.html` e no `script.js`).
 
 ## Como abrir
-
+Deploy: https://decoletreinamento.github.io/decole_catalogo/
 Dê dois cliques no `index.html`. Ele abre no navegador.
 
 Para publicar, envie os 4 arquivos juntos para a hospedagem (mantendo a mesma pasta).
