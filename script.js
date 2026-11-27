@@ -1198,3 +1198,274 @@ const starterCourses = [
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();
 })();
+
+
+
+
+/* =========================================================
+   Decole – Decoração sazonal (Natal e Ano Novo)
+   • Natal:     01/12 a 25/12
+   • Ano Novo:  26/12 a 05/01
+   Teste fora da época: adicione ?tema=natal ou ?tema=anonovo
+   ========================================================= */
+   (function () {
+    'use strict';
+  
+    var agora = new Date();
+    var forcado = new URLSearchParams(window.location.search).get('tema');
+    var tema = (forcado === 'natal' || forcado === 'anonovo') ? forcado : temaDoDia(agora);
+    if (!tema) return;
+  
+    function temaDoDia(d) {
+      var mes = d.getMonth(), dia = d.getDate();
+      if (mes === 11 && dia >= 1 && dia <= 25) return 'natal';
+      if ((mes === 11 && dia >= 26) || (mes === 0 && dia <= 5)) return 'anonovo';
+      return null;
+    }
+  
+    /* ---------- Textos ---------- */
+    var ano = agora.getFullYear();
+    var anoNovo = agora.getMonth() >= 6 ? ano + 1 : ano;
+  
+    function diasAte(a, m, d) {
+      var hoje0 = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+      return Math.round((new Date(a, m, d) - hoje0) / 86400000);
+    }
+  
+    var titulo, sub, rodape, icone;
+    if (tema === 'natal') {
+      var dn = diasAte(ano, 11, 25);
+      titulo = dn > 1 ? 'Faltam ' + dn + ' dias para o Natal!'
+             : dn === 1 ? 'Amanhã é Natal!'
+             : 'Feliz Natal!';
+      sub = 'A Decole deseja a você e sua família boas festas.';
+      rodape = '🎄 Boas festas! Que o seu Natal seja cheio de paz e alegria.';
+      icone = '🎄';
+    } else {
+      var da = diasAte(anoNovo, 0, 1);
+      titulo = da > 1 ? 'Faltam ' + da + ' dias para ' + anoNovo + '!'
+             : da === 1 ? 'Amanhã começa ' + anoNovo + '!'
+             : 'Feliz Ano Novo! Feliz ' + anoNovo + '!';
+      sub = 'Mais conhecimento, mais oportunidades em ' + anoNovo + '.';
+      rodape = '🎆 Que ' + anoNovo + ' seja cheio de conquistas e novos aprendizados.';
+      icone = '✨';
+    }
+  
+    document.body.classList.add('tema-' + tema);
+  
+    /* ---------- Faixa + fio de luzes ---------- */
+    var faixa = document.createElement('div');
+    faixa.className = 'tema-faixa';
+    faixa.setAttribute('role', 'note');
+    faixa.innerHTML =
+      '<span aria-hidden="true">' + icone + '</span>' +
+      '<span><strong>' + titulo + '</strong> <span class="tema-faixa__sub">' + sub + '</span></span>' +
+      '<span aria-hidden="true">' + icone + '</span>';
+  
+    var luzes = document.createElement('div');
+    luzes.className = 'tema-luzes';
+    luzes.setAttribute('aria-hidden', 'true');
+    faixa.appendChild(luzes);
+    document.body.insertBefore(faixa, document.body.firstChild);
+  
+    var cores = tema === 'natal'
+      ? ['#ff3b3b', '#2ecc71', '#ffd23f', '#3aa0ff']
+      : ['#f5c542', '#ffe9a8', '#ff9f1c', '#e9eef7'];
+  
+    function desenharLuzes() {
+      luzes.innerHTML = '';
+      var largura = luzes.clientWidth || window.innerWidth;
+      var frag = document.createDocumentFragment();
+      for (var x = 14, i = 0; x < largura; x += 26, i++) {
+        var t = (x % 80) / 80;
+        var y = 2 * (1 - t) * (1 - t) + 52 * t * (1 - t) + 2 * t * t; // mesma curva do fio
+        var b = document.createElement('span');
+        b.className = 'tema-luz';
+        b.style.left = (x - 5) + 'px';
+        b.style.top = (y + 3) + 'px';
+        b.style.setProperty('--luz', cores[i % cores.length]);
+        b.style.animationDelay = ((i % 4) * 0.45) + 's';
+        frag.appendChild(b);
+      }
+      luzes.appendChild(frag);
+    }
+    desenharLuzes();
+  
+    var tRedim;
+    window.addEventListener('resize', function () {
+      clearTimeout(tRedim);
+      tRedim = setTimeout(desenharLuzes, 150);
+    });
+  
+    /* ---------- Rodapé ---------- */
+    var fb = document.querySelector('.footer-bottom');
+    if (fb) {
+      var msg = document.createElement('div');
+      msg.className = 'tema-rodape';
+      msg.textContent = rodape;
+      fb.appendChild(msg);
+    }
+  
+    /* ---------- Efeitos animados (neve / confete + fogos) ---------- */
+    var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (semMovimento) return;
+  
+    var cv = document.createElement('canvas');
+    cv.className = 'tema-canvas';
+    cv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cv);
+    var ctx = cv.getContext('2d');
+    var W = 0, H = 0;
+  
+    function ajustar() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      cv.width = W * dpr;
+      cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    ajustar();
+  
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
+    var particulas = [];   // flocos ou confetes
+    var fogos = [];        // faíscas dos fogos
+  
+    function criarParticulas() {
+      particulas = [];
+      var n;
+      if (tema === 'natal') {
+        n = Math.round(Math.min(110, Math.max(35, W / 14)));
+        for (var i = 0; i < n; i++) {
+          var r = rnd(1.6, 4.6);
+          particulas.push({ x: rnd(0, W), y: rnd(0, H), r: r, v: rnd(.5, 1.2) + r * .18,
+                            ph: rnd(0, 6.28), amp: rnd(.25, .9) });
+        }
+      } else {
+        n = Math.round(Math.min(70, Math.max(30, W / 18)));
+        var paleta = ['#d9a93a', '#f5c542', '#c0c8d6', '#e63946', '#3a86ff'];
+        for (var j = 0; j < n; j++) {
+          particulas.push({ x: rnd(0, W), y: rnd(0, H), w: rnd(5, 9), h: rnd(3, 5),
+                            v: rnd(.8, 1.9), rot: rnd(0, 6.28), vr: rnd(-.08, .08),
+                            ph: rnd(0, 6.28), amp: rnd(.3, .9), cor: paleta[j % paleta.length] });
+        }
+      }
+    }
+    criarParticulas();
+  
+    window.addEventListener('resize', function () { ajustar(); criarParticulas(); });
+  
+    function neve(k) {
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = 'rgba(90,140,200,.5)';
+      ctx.lineWidth = .8;
+      for (var i = 0; i < particulas.length; i++) {
+        var p = particulas[i];
+        p.ph += .02 * k;
+        p.y += p.v * k;
+        p.x += Math.sin(p.ph) * p.amp * k;
+        if (p.y > H + 6) { p.y = -6; p.x = rnd(0, W); }
+        if (p.x > W + 6) p.x = -6;
+        if (p.x < -6) p.x = W + 6;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+  
+    function confete(k) {
+      for (var i = 0; i < particulas.length; i++) {
+        var p = particulas[i];
+        p.ph += .03 * k;
+        p.rot += p.vr * k;
+        p.y += p.v * k;
+        p.x += Math.sin(p.ph) * p.amp * k;
+        if (p.y > H + 10) { p.y = -10; p.x = rnd(0, W); }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.cor;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.ph)) + 1);
+        ctx.restore();
+      }
+    }
+  
+    var proximoFogo = performance.now() + 700;
+    var coresFogo = ['#d9a93a', '#f5c542', '#e63946', '#3a86ff', '#8338ec'];
+  
+    function lancarFogo() {
+      var cx = rnd(W * .12, W * .88);
+      var cy = rnd(H * .12, H * .5);
+      var cor = coresFogo[Math.floor(Math.random() * coresFogo.length)];
+      var n = 30;
+      for (var i = 0; i < n; i++) {
+        var ang = (i / n) * 6.2832 + rnd(-.1, .1);
+        var vel = rnd(1.6, 3.8);
+        fogos.push({ x: cx, y: cy, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel, vida: 1, cor: cor });
+      }
+    }
+  
+    function fogosArtificio(k, t) {
+      if (t > proximoFogo) {
+        lancarFogo();
+        proximoFogo = t + rnd(1800, 3800);
+      }
+      for (var i = fogos.length - 1; i >= 0; i--) {
+        var f = fogos[i];
+        f.x += f.vx * k;
+        f.y += f.vy * k;
+        f.vx *= Math.pow(.985, k);
+        f.vy = f.vy * Math.pow(.985, k) + .045 * k;
+        f.vida -= .012 * k;
+        if (f.vida <= 0) { fogos.splice(i, 1); continue; }
+        ctx.globalAlpha = f.vida;
+        ctx.fillStyle = f.cor;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, 2.2, 0, 6.2832);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+  
+    var raf = null, ultimo = 0;
+    function quadro(t) {
+      raf = requestAnimationFrame(quadro);
+      var k = Math.min(t - ultimo, 50) / 16.67;
+      ultimo = t;
+      ctx.clearRect(0, 0, W, H);
+      if (tema === 'natal') {
+        neve(k);
+      } else {
+        confete(k);
+        fogosArtificio(k, t);
+      }
+    }
+  
+    function ligar() {
+      cv.style.display = '';
+      ultimo = performance.now();
+      if (!raf) raf = requestAnimationFrame(quadro);
+    }
+    function desligar() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = null;
+      cv.style.display = 'none';
+    }
+    ligar();
+  
+    /* Botão para pausar os efeitos */
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tema-toggle';
+    btn.textContent = tema === 'natal' ? '❄' : '🎆';
+    btn.title = 'Pausar ou retomar os efeitos';
+    btn.setAttribute('aria-label', 'Pausar ou retomar os efeitos de decoração');
+    btn.setAttribute('aria-pressed', 'true');
+    btn.addEventListener('click', function () {
+      var ativo = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', ativo ? 'false' : 'true');
+      if (ativo) desligar(); else ligar();
+    });
+    faixa.appendChild(btn);
+  })();
