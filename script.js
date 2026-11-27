@@ -722,8 +722,8 @@ const starterCourses = [
       isPremium: true,
       duration: "16 meses",
       hours: 60,
-      audience: "Alunos buscando formação completa.",
-      description: "Formação completa unindo dois cursos para criar um profissional em T.",
+      audience: "Jovens e adultos que desejam desenvolver competências em administração, gestão, finanças, vendas e marketing, ampliando suas oportunidades de atuação no mercado de trabalho.",
+      description: "Formação multidisciplinar que integra administração, gestão financeira, vendas, gestão de pessoas, marketing digital e inteligência artificial. Prepara o aluno para atuar em diferentes áreas do ambiente empresarial, desenvolvendo competências administrativas, estratégicas e digitais para os desafios do mercado de trabalho.",
       modules: [
         ["Rotinas Administrativas", "2 meses"],
         ["Auxiliar de Serviços Financeiros", "2 meses"],
