@@ -254,7 +254,7 @@ const starterCourses = [
     {
       id: 14,
       code: "000088",
-      name: "Pacote Office",
+      name: "Pacote Office + Pacote Google",
       category: "Informática",
       level: "Essencial",
       duration: "12 meses",
